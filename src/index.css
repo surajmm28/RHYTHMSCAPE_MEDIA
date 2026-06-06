@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --blue: #0047CC;
+  --blue-hover: #1A5FE0;
+  --blue-dark: #0033AA;
+  --blue-glow: rgba(0, 71, 204, 0.4);
+  --blue-muted: rgba(0, 71, 204, 0.12);
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+.dark {
+  --bg: #08080F;
+  --bg-card: #0D0D1C;
+  --bg-elevated: #111128;
+  --text: #F0F4FF;
+  --text-muted: #6B7A99;
+  --text-subtle: #3D4A66;
+  --border: rgba(0, 71, 204, 0.18);
+  --border-hover: rgba(0, 71, 204, 0.5);
+}
+
+.light {
+  --bg: #FFFFFF;
+  --bg-card: #F0F4FF;
+  --bg-elevated: #E4ECFF;
+  --text: #08080F;
+  --text-muted: #4A5568;
+  --text-subtle: #9AAABF;
+  --border: rgba(0, 71, 204, 0.15);
+  --border-hover: rgba(0, 71, 204, 0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
+
+::selection { background: var(--blue); color: white; }
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 2px; }
+
+.gradient-text {
+  background: linear-gradient(135deg, #0047CC 0%, #6BAAFF 60%, #0047CC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-blue { box-shadow: 0 0 40px var(--blue-glow), 0 0 80px rgba(0,71,204,0.1); }
+.card-3d { transform-style: preserve-3d; will-change: transform; }
+
+/* Noise texture overlay for cards */
+.noise-card {
+  position: relative;
+  overflow: hidden;
+}
+.noise-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+#root { min-height: 100vh; }
+
+/* Smooth scroll offset for fixed nav */
+[id] { scroll-margin-top: 80px; }
